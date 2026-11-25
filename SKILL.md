@@ -1,7 +1,10 @@
 ---
 name: doki-game-maker
 description: >-
-  Dokiworld Game-as-Card / 卡带创作管线 v2.4：角色卡是入口，后面可挂结构参差的玩法
+  Dokiworld 完整管线入口 v2.5。顺序：world-bible → world-bible-pack →
+  rpg-campaign-maker →（网状 RPG）mesh-rpg-craft → 本技能卡带 D0–D6 →
+  world-ship-qa。五份兄弟技能已收在 skills/，克隆本仓库即可离线走完。
+  Game-as-Card / 卡带：角色卡是入口，后面可挂结构参差的玩法
   （日程、小机制、静态页、AR/实时 demo、PixVerse R1 数字人、R2 realtime_dialogue
   后台提示词、locked-portrait seed、同页嵌入完整 Dokiworld game SPA）。开发用薄契约收成标准 doki.pack。
   吸收 galgame-maker 的 Doki 轨 + heartbeat-70 / 爱花实战 + pixverse-r1 实测实时流
@@ -10,19 +13,40 @@ description: >-
   frontend-static, host bridge, stream-client, pixverse-r1, R1 实时陪伴, R2,
   realtime_dialogue, 数字人提示词, seed video, locked-portrait, idle loop,
   完整德州, game-c 嵌入, 心理战, 进程感知,
-  唐朝高门贵女, 高嶺愛花, 日程养成, or when building Dokiworlddevwong packs.
+  唐朝高门贵女, 高嶺愛花, 日程养成, a full-quality Doki campaign sitting,
+  or when building Dokiworlddevwong packs.
 argument-hint: "[project_path] [phase|command]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, Task, TodoWrite
 metadata:
   author: dokiworlddevwong + battle-lessons + pixverse-r1 + tang-noble-lady
-  short-description: Dokiworld 卡带 / Pack 创作 v2.4（R2 说话信封 + locked-portrait seed + R1 × 完整玩法）
-  version: "2.4.0"
+  short-description: Doki 完整管线入口 v2.5（离线 skills/ 五兄弟 + 卡带 Pack）
+  version: "2.5.0"
+  bundled: "skills/world-bible; skills/world-bible-pack; skills/rpg-campaign-maker; skills/mesh-rpg-craft; skills/world-ship-qa"
   supersedes_partial: "galgame-maker Route A (Doki); ST Route B remains in galgame-maker"
   integrates: "pixverse-r1@>=1.0.0; dokiimport@>=2 App SDK (manifest.json / dokiworld.app/2); embed_full_game + R1 game_awareness; R2 realtime_dialogue"
 ---
 
-# Doki Game Maker v2.4 — 卡入口 · 薄宿主 · 乱得起 · 收得住 · 可挂实时数字人
+# Doki Game Maker v2.5 — 管线入口 · 卡入口 · 薄宿主 · 乱得起 · 收得住 · 可挂实时数字人
+
+## 管线入口（v2.5）
+
+本仓库是整条 Doki 战役管线的入口技能。卡带封装仍由 doki-game-maker 做。世界书、美术包、可玩切口、网状锁序、出包质检，按下面的顺序从这里往下走。
+
+1. `world-bible`：锁定世界 / 核心规则书。目录 `skills/world-bible/`。斜杠 `/world-bible` 与 `/core-rule-book` 是同一技能。
+2. `world-bible-pack`：立绘、地图、地点板、道具。
+3. `rpg-campaign-maker`：切出可玩的一局（树、检定、壳）。
+4. `mesh-rpg-craft`：网状 RPG 的锁序、NPC 拍门控、导演规则。作者明确不做网状时，跳过这一层。
+5. `doki-game-maker`：卡带 / Game-as-Card。下面的 D0–D6 不变。宿主插座和 pack 导出仍归本技能。
+6. `world-ship-qa`：这一局可玩之后、对外发布之前的质检。`export-static` 只交出静态树。发布门在这一步。
+
+离线阅读：`{SKILL_ROOT}/skills/<name>/SKILL.md`，细则在同目录 `references/`。来源提交见 `{SKILL_ROOT}/skills/SOURCES.md`。
+
+`./install.sh` 会把本技能装到目标目录（含 `skills/`），并把五个子技能装到同一个 skills 根下，例如 `~/.grok/skills/world-bible`。之后这些斜杠都能用：`/world-bible`、`/world-bible-pack`、`/rpg-campaign-maker`、`/mesh-rpg-craft`、`/world-ship-qa`、`/doki-game-maker`。`--dir ~/.cursor/skills/doki-game-maker` 时，子技能落到 `~/.cursor/skills/<name>`。
+
+进入哪一层，就 load 那一层的 `SKILL.md`。兄弟仓库仍各自发布。子技能正文保持 vendored 副本。要改某一份，回到 `skills/SOURCES.md` 里的上游仓库。
+
+v2.5：收纳五份兄弟技能为可离线 `skills/` 包，本仓库成为完整管线入口。VERSION 与文档对齐为 2.5.0。
 
 ## 0. 产品公式（每次会话先对齐）
 
@@ -304,7 +328,7 @@ cp -R {DOKI_WORKSPACE}/mutators/<mutator_id> … 再 mutate
 {
   "route": "doki",
   "skill": "doki-game-maker",
-  "skill_version": "2.4.0",
+  "skill_version": "2.5.0",
   "pack_slug": "<slug>",
   "mutator_id": null,
   "runtime": "frontend-static",
@@ -341,7 +365,7 @@ R1 立项时：
 
 写清 **3 分钟验收句**（玩家感到什么不像纯聊）。
 
-世界观未锁定时：先 `/core-rule-book`（`~/.grok/skills/world-bible`）。不要用手写一页 `docs/WORLD_BIBLE.md` 冒充气质锚。已有 CRB 时从 `entry_face` / `r1_world` excerpt / 3-minute accept 吸入 pack（见 core-rule-book `references/HANDOFF.md`）。
+世界观未锁定时：先做管线第 1 步 `world-bible`（`{SKILL_ROOT}/skills/world-bible/SKILL.md`，斜杠 `/world-bible` 与 `/core-rule-book`）。不要用手写一页 `docs/WORLD_BIBLE.md` 冒充气质锚。已有 CRB 时从 `entry_face` / `r1_world` excerpt / 3-minute accept 吸入 pack（见该技能 `references/HANDOFF.md`）。
 
 ### D1 · 角色卡（发现页脸）
 
@@ -486,6 +510,8 @@ R1 主画面来自直播流，静态场景图作 loading / 降级 / 卡面即可
 | ST 导出 | 可选；转交 galgame-maker Route B |
 
 R1 额外：`export-static` **剔除** `server/`、`pixverse_r1_session.json`、`.env`、任何 token 文件；`FRONTEND_HOST.md` 必须说明宿主如何代理 stream。
+
+这一局已经可玩、静态树也导出之后，对外发布前跑 `world-ship-qa`（`{SKILL_ROOT}/skills/world-ship-qa/SKILL.md`，斜杠 `/world-ship-qa`）。`export-static` 的完成标准是静态树。发布门在 `world-ship-qa`。
 
 **STOP** `step D5: accept`
 
@@ -698,7 +724,12 @@ load:
   - {DOKI_WORKSPACE}/PRINCIPLES.md
   - {DOKI_WORKSPACE}/card-spec/CARD_PACK_SPEC.md
   - {PACK}/pack.json, pipeline_state.json, FRONTEND_HOST.md  # 若存在
-  - ~/.grok/skills/world-bible/SKILL.md                      # 若无 temperament lock / WORLD_BIBLE
+  - {SKILL_ROOT}/skills/SOURCES.md
+  - {SKILL_ROOT}/skills/world-bible/SKILL.md            # 阶段：锁世界 / 无 temperament lock
+  - {SKILL_ROOT}/skills/world-bible-pack/SKILL.md       # 阶段：立绘、地图、地点、道具
+  - {SKILL_ROOT}/skills/rpg-campaign-maker/SKILL.md     # 阶段：切可玩一局
+  - {SKILL_ROOT}/skills/mesh-rpg-craft/SKILL.md         # 阶段：网状 RPG 锁序 / NPC 门控 / 导演
+  - {SKILL_ROOT}/skills/world-ship-qa/SKILL.md          # 阶段：可玩之后、发布之前
   - {DOKI_WORKSPACE}/packs/tang-noble-lady/          # 数字人×德州参考（若存在）
 preflight:
   - DOKI_WORKSPACE 存在
@@ -706,6 +737,7 @@ preflight:
   - 不把 config.local / PIXVERSE_API_KEY / session json 拷进 dist
   - stream-client 时确认 host_requirements 含 stream_session
   - embed_full_game 时确认无文字假牌路径、有 R1 进程感知或文档标明「仅静态」
+  - 对外发布前 load `skills/world-ship-qa/SKILL.md`；`export-static` 只算静态树完成
 ```
 
 `todo_write` 跟踪 D0–D6；checkpoint → `pipeline_state.json`。
@@ -717,3 +749,5 @@ preflight:
 > **卡是插座；卡带是电器身份证；内部可以野；宿主保持瘦；生产只跑前端；对话能力借宿主；实时数字人借宿主订棚，pack 只负责出画与导播；数字人 seed 用 locked-portrait（近景、死镜头、死背景、~40s idle）；R2 说话用 realtime_dialogue 信封，写具体那个不是原型，两行能念；完整玩法嵌同页真 SPA，假牌杀掉；数字人必须吃进程。**
 
 细节：`references/*`。ST 全套仍用 `/galgame-maker`。R1 字段级对接用 `/pixverse-r1`。外部 game 交付用 `/dokiimport`。
+
+完整一局从「管线入口」走：`world-bible` → `world-bible-pack` → `rpg-campaign-maker` → `mesh-rpg-craft`（网状时）→ D0–D6 → `world-ship-qa`。进入哪一层，就 load `{SKILL_ROOT}/skills/<name>/SKILL.md`。

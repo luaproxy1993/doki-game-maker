@@ -1,4 +1,39 @@
-# doki-game-maker v2.4
+# doki-game-maker v2.5.0
+
+本仓库是整条 Doki 战役管线的入口。卡带层仍是 D0–D6。世界书、美术包、可玩切口、网状锁序、出包质检收在 `skills/`，来源提交见 `skills/SOURCES.md`。兄弟仓库仍各自发布。
+
+## 管线顺序
+
+1. `world-bible`（`/world-bible`，同 `/core-rule-book`）：锁定世界 / 核心规则书
+2. `world-bible-pack`：立绘、地图、地点板、道具
+3. `rpg-campaign-maker`：切出可玩的一局
+4. `mesh-rpg-craft`：网状 RPG 的锁序、NPC 拍门控、导演规则。作者明确不做网状时跳过
+5. `doki-game-maker`：卡带 / Game-as-Card
+6. `world-ship-qa`：出包前质检。`export-static` 只导出静态树
+
+离线路径：`{SKILL_ROOT}/skills/<name>/SKILL.md`。
+
+## 安装
+
+```bash
+npx skills add luaproxy1993/doki-game-maker -y
+# or
+./install.sh                  # ~/.grok/skills/doki-game-maker + bundled children
+./install.sh --force
+./install.sh --all-agents     # also Claude / Cursor / Codex / .agents
+./install.sh --dir ~/.cursor/skills/doki-game-maker
+```
+
+`npx skills add` 装本仓库这一棵，子技能在其中的 `skills/`。
+
+`./install.sh` 同时做两件事：
+
+- 伞技能装到 `$DEST`（默认 `~/.grok/skills/doki-game-maker`），树里带着 `skills/`。
+- 每个 `skills/<name>/` 再装到 `$(dirname "$DEST")/<name>`。`--dir ~/.cursor/skills/doki-game-maker` 时，子技能在 `~/.cursor/skills/<name>`。
+
+已存在的目标默认跳过。`--force` 覆盖。`--all-agents` 对 `~/.claude/skills`、`~/.cursor/skills`、`~/.codex/skills`、`~/.agents/skills` 各装一遍伞技能和子技能。
+
+装好后的斜杠：`/world-bible`、`/world-bible-pack`、`/rpg-campaign-maker`、`/mesh-rpg-craft`、`/world-ship-qa`、`/doki-game-maker`。
 
 ## 位置
 
@@ -23,12 +58,18 @@
 
 | 需求 | Skill |
 |------|--------|
+| 完整一局入口 | **doki-game-maker**（本文件） |
+| 世界书 / 核心规则书 | **world-bible**（`skills/world-bible`，`/core-rule-book`） |
+| 立绘、地图、地点、道具 | **world-bible-pack** |
+| 可玩一局 | **rpg-campaign-maker** |
+| 网状锁序 / NPC / 导演 | **mesh-rpg-craft** |
+| 出包质检 | **world-ship-qa** |
 | Dokiworld 卡带 / pack / 点卡进游戏 | **doki-game-maker** |
 | 数字人 × 完整 game 同页 | **doki-game-maker** + `DIGITAL_HUMAN_GAME.md` |
 | R2 出画说话 / 后台提示词 | **doki-game-maker** + `R2_DIALOGUE_PROMPT.md` |
 | 数字人 seed / locked-portrait idle | **pixverse-r1** `SEED_VIDEO.md`（doki 命令 `seed` 转交） |
 | SillyTavern Gal / stage / 扩展 | galgame-maker |
-| PixVerse R1 API / Agora / CLI 实测 | **pixverse-r1**（`~/.grok/skills/pixverse-r1`） |
+| PixVerse R1 API / Agora / CLI 实测 | **pixverse-r1** |
 | 外部 App SDK / manifest.json / dist 交付 | **dokiimport** |
 
 做 `stream-client` / R1 卡带时会同时 load：
@@ -49,6 +90,14 @@
 
 - `doki-game-maker/references/DIGITAL_HUMAN_GAME.md`
 - 参考包 `packs/tang-noble-lady/`（若存在）
+
+进入管线某一层时，load `{SKILL_ROOT}/skills/<name>/SKILL.md`。
+
+## v2.5 变更摘要
+
+- 收纳五份兄弟技能为可离线 `skills/` 包，本仓库成为完整管线入口
+- VERSION 与文档对齐为 2.5.0
+- `install.sh` 一次装上伞技能和五个子技能
 
 ## v2.4 变更摘要
 
