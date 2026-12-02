@@ -365,6 +365,8 @@ R1 立项时：
 
 写清 **3 分钟验收句**（玩家感到什么不像纯聊）。
 
+任何新游戏 idea 需要场景、道具、地图或占位像素美术时，先读 `{SKILL_ROOT}/references/FREE_ASSET_SOURCES.md`（默认 FreeGameSprites，CC0）。一次只选一个主题包定基调，用它拼出能玩的一屏；正式交付前再按 `SHIP_CHECKLIST.md` 复核风格与授权。
+
 世界观未锁定时：先做管线第 1 步 `world-bible`（`{SKILL_ROOT}/skills/world-bible/SKILL.md`，斜杠 `/world-bible` 与 `/core-rule-book`）。不要用手写一页 `docs/WORLD_BIBLE.md` 冒充气质锚。已有 CRB 时从 `entry_face` / `r1_world` excerpt / 3-minute accept 吸入 pack（见该技能 `references/HANDOFF.md`）。
 
 ### D1 · 角色卡（发现页脸）
@@ -495,6 +497,8 @@ parent → child: dokiworld-stream-record-result { requestId, video_url? | error
 | R1 世界缩略（可选） | `assets/r1/world_thumb.png`（自定义 world 有 image 时） |
 | R1 数字人 seed | `assets/r1/seed.mp4` + `assets/r1/seed_still.png`（locked-portrait；规范在 pixverse-r1 `SEED_VIDEO.md`） |
 
+还没有自制美术、或只需先拼一屏能玩的场景时，先按 `{SKILL_ROOT}/references/FREE_ASSET_SOURCES.md` 取 CC0 素材（默认 FreeGameSprites），不要另开一轮素材检索。
+
 昼夜分文件；美术默认对齐发现页半写实+轻二次元（可被 pack ART 覆盖）。  
 R1 主画面来自直播流，静态场景图作 loading / 降级 / 卡面即可。
 
@@ -536,7 +540,8 @@ R1 额外：`export-static` **剔除** `server/`、`pixverse_r1_session.json`、
 1. 复制 template 或 mutator scaffold  
 2. 填 pack.json + pipeline_state  
 3. 建根 `index.html` 骨架（可从 heartbeat-70 减配）  
-4. STOP D0  
+4. 需要占位或场景像素美术时，先读 `{SKILL_ROOT}/references/FREE_ASSET_SOURCES.md`  
+5. STOP D0  
 
 ### `new <slug> stream-r1` · `r1-scaffold`
 
