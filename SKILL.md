@@ -716,6 +716,7 @@ load:
   - {SKILL_ROOT}/references/FRONTEND_STATIC.md
   - {SKILL_ROOT}/references/SHIP_CHECKLIST.md
   - {SKILL_ROOT}/references/BATTLE_LOG.md
+  - {SKILL_ROOT}/references/FREE_ASSET_SOURCES.md   # CC0 像素素材来源与使用规则
   - {SKILL_ROOT}/references/PIXVERSE_R1_RUNTIME.md   # 若 runtime=stream-client 或用户提 R1
   - {SKILL_ROOT}/references/R2_DIALOGUE_PROMPT.md    # 若 R2 数字人说话 / realtime_dialogue
   - {PIXVERSE_R1_SKILL}/references/SEED_VIDEO.md     # 若数字人 seed / 小幅度高稳定
